@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDFALL — letters rain, words pay</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="brand">
+      <h1>WORDFALL</h1>
+      <p class="tagline">Letters rain. Words pay. Beat the clock.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="label">SCORE</span><span class="value" id="score">0</span></div>
+      <div class="stat"><span class="label">BEST</span><span class="value" id="best">0</span></div>
+      <div class="stat"><span class="label">LEVEL</span><span class="value" id="level">1</span></div>
+      <div class="stat"><span class="label">TIME</span><span class="value" id="timer">2:00</span></div>
+    </div>
+  </header>
+
+  <div class="target-bar">
+    <div class="target-fill" id="target-fill"></div>
+    <span class="target-text" id="target-text">0 / 150 to level 2</span>
+  </div>
+
+  <section class="play">
+    <div class="board-wrap">
+      <div class="board" id="board" role="grid" aria-label="Letter board"></div>
+      <div class="gain" id="gain" aria-hidden="true"></div>
+    </div>
+    <aside class="side">
+      <div class="word-box">
+        <span class="label">YOUR WORD</span>
+        <span class="word" id="current-word">—</span>
+        <span class="word-hint" id="word-hint">Drag letters to begin</span>
+      </div>
+      <p class="message info" id="message">Trace letters to spell a word — 3 letters or more!</p>
+      <div class="streak" id="streak"></div>
+      <div class="buttons">
+        <button id="hint-btn" type="button">💡 Hint (−25)</button>
+        <button id="pause-btn" type="button">⏸ Pause</button>
+        <button id="sound-btn" type="button">🔊 Sound on</button>
+        <button id="new-btn" type="button">↻ New game</button>
+      </div>
+      <div class="log-box">
+        <span class="label">WORDS FOUND</span>
+        <ul id="found-log"></ul>
+      </div>
+      <p class="howto">
+        <b>How to play:</b> drag across touching letters to spell a word (3+ letters),
+        release to score. Cleared letters fall and fresh ones drop in.
+        <span class="gold-text">Gold letters</span> pay double, ★ is wild,
+        streaks multiply your score. Reach the target before the clock runs out to level up (+30s).
+      </p>
+    </aside>
+  </section>
+
+  <footer class="foot">No network, no account, no setup — just words. Best score is kept on this device.</footer>
+</main>
+
+<div class="overlay hidden" id="overlay">
+  <div class="panel">
+    <h2 id="overlay-title">WORDFALL</h2>
+    <div id="overlay-body"></div>
+    <button id="overlay-btn" type="button">▶ Start playing</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
